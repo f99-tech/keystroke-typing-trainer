@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keystroke typing trainer</title>
-<meta name="claude:search" content="A typing speed trainer with a glowing on-screen mechanical keyboard. Type the words shown and watch live words per minute and accuracy, hear a click on each correct key and a buzz on mistakes, then see results with a speed chart and your most-missed keys lit on the board. Practise in English or Arabic with common words, step-by-step letter lessons that add a few letters at a time, or words built from your weakest keys, and follow progress over time. The default skin is a black 96% board in a gunmetal case with a rainbow RGB underglow; other skins and the lighting effect, colour, brightness and speed can be changed. Also called a typing test, WPM test or touch typing practice.">
+<meta name="claude:search" content="A typing speed trainer with a glowing on-screen mechanical keyboard. Type the words shown and watch live words per minute and accuracy, hear a click on each correct key and a buzz on mistakes, then see results with a speed chart and your most-missed keys lit on the board. Practise in English or Arabic with common words, your own choice of letters that grows by one each time you pass, step-by-step letter lessons, or words built from your weakest keys, and follow progress over time. The default skin is a black 96% board in a gunmetal case with a rainbow RGB underglow; other skins and the lighting effect, colour, brightness and speed can be changed. Also called a typing test, WPM test or touch typing practice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@500;600&family=Inter:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -145,6 +145,31 @@ kbd{font:500 12px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:6px
 .steps button.ok small{color:var(--good);opacity:1}
 .steps button[aria-pressed=true]{background:#f3ebd8}
 .steps button.ok[aria-pressed=true] small{color:#0d6b5c}
+#mine{display:grid;gap:14px;padding:clamp(14px,2vw,20px);border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.mtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.mtop b{font:700 19px/1.2 Sora,sans-serif}
+.cnt{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);flex:0 1 330px}
+.cnt span{white-space:nowrap}
+.meter{flex:1;height:9px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:9px;background:var(--good);transition:width .35s}
+.meter i.low{background:var(--acc)}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px}
+#tiles button{position:relative;justify-content:center;min-height:50px;padding:0 0 8px;font:600 19px/1 'JetBrains Mono','IBM Plex Sans Arabic',monospace;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mute)}
+#tiles button:hover{border-color:var(--mute)}
+#tiles button[aria-pressed=true]{background:#f3ebd8;color:#16363a}
+#tiles button.nxt{border:2px dashed var(--acc);color:var(--ink)}
+#tiles i{position:absolute;left:8px;right:8px;bottom:7px;height:4px;border-radius:4px;background:rgba(120,140,140,.28);overflow:hidden}
+#tiles i::after{content:'';display:block;height:100%;width:var(--a,0%);background:var(--b,#0d8a72)}
+#mine .seg button{min-height:44px}
+.goal{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--mute)}
+.goal b{min-width:4.4em;text-align:center;color:var(--ink)}
+.goal button{min-width:44px;min-height:44px;justify-content:center;font-size:20px;border:1px solid var(--line);color:var(--ink)}
+#mine small{font-size:13px;color:var(--mute)}
+.pick .k:not(.m):not(.a):not(.sp){cursor:pointer}
+#rGate{display:grid;gap:10px;margin-top:14px;font-size:14px;color:var(--mute)}
+#rGate:empty{display:none}
+#rGate div>span{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px}
+#rGate .meter{display:block}
 #coach{margin:0;font-size:15px;color:var(--mute)}
 #coach b{color:var(--ink)}
 #coach:empty,[hidden]{display:none!important}
@@ -189,14 +214,24 @@ kbd{font:500 12px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:6px
 
 <div class="bar">
   <div class="seg" id="pracs" role="group" aria-label="Practice type">
-    <button data-p="words">Words</button><button data-p="steps">Letter steps</button><button data-p="weak">Weak keys</button>
+    <button data-p="words">Words</button><button data-p="mine">My letters</button><button data-p="steps">Letter steps</button><button data-p="weak">Weak keys</button>
   </div>
   <div class="seg" id="langs" role="group" aria-label="Typing language">
     <button data-l="en">English</button><button data-l="ar" lang="ar">العربية</button>
   </div>
 </div>
 <div class="steps" id="steps" role="group" aria-label="Letter steps" hidden></div>
-<p id="coach"></p>
+<section id="mine" aria-label="Choose your letters" hidden>
+  <div class="mtop"><b>Choose your letters</b><div class="cnt"><span id="mCnt"></span><div class="meter"><i id="mBar"></i></div></div></div>
+  <div id="tiles" role="group" aria-label="Letters to practise"></div>
+  <small>Tap a letter here or on the keyboard to turn it on or off. The bar shows your accuracy on it.</small>
+  <div class="mtop">
+    <div class="seg" id="sets" role="group" aria-label="Letter sets"><button data-k="start">Easy start</button><button data-k="home">Home row</button><button data-k="all">All letters</button></div>
+    <div class="seg"><button id="tAuto">Add letters as I improve</button></div>
+    <div class="goal">Speed goal <button id="gDn" aria-label="Lower speed goal">−</button><b id="gVal"></b><button id="gUp" aria-label="Raise speed goal">+</button></div>
+  </div>
+</section>
+<p id="coach" aria-live="polite"></p>
 
 <div class="live">
 
@@ -220,6 +255,7 @@ kbd{font:500 12px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:6px
     <div class="accb"><span id="rAcc">0%</span><small>accuracy</small></div>
     <p id="rPb"></p>
     <p id="rStep"></p>
+    <div id="rGate"></div>
 
   </div>
   <div>
@@ -287,6 +323,10 @@ const AR={Backquote:['ذ',''],KeyQ:['ض',''],KeyW:['ص',''],KeyE:['ث',''],KeyR:
 /* each step adds these letters to the ones before it */
 const STEPS={en:['fj','dk','sla','gh','ei','ru','to','nm','wc','yp','bv','xqz'],ar:['بت','ين','سم','لا','شك','هع','قف','رو','دج','حخ','ةى','ثغ','صض','زط','ءؤئ','ذظ','أإآ']};
 const PASS=90;
+/* My letters: the order new letters arrive in, most useful first, so real words show up early */
+const ORDER={en:'eatinorslhdcumfpgwybvkxjqz',ar:'انيلمترسدبعكهقفوحجشةصطخضغزذثظىأءئؤإآ'};
+const HOME={en:'asdfghjkl',ar:'شسيبلاتنمكط'};
+const START=6;
 const R=[
 
  [['Backquote','`~'],['Digit1','1!'],['Digit2','2@'],['Digit3','3#'],['Digit4','4$'],['Digit5','5%'],['Digit6','6^'],['Digit7','7&'],['Digit8','8*'],['Digit9','9('],['Digit0','0)'],['Minus','-_'],['Equal','=+'],['Backspace','Backspace',2,'m']],
@@ -338,15 +378,16 @@ let LT=0,LIT=false;const pressT={};
 function applySkin(){SK=SKINS.find(s=>s.id===S.skin)||SKINS[0];S.skin=SK.id;LAY=SK.k96?K96:K60;build();deck.dataset.skin=SK.id;deck.dataset.base=SK.base||SK.id;caseEl.classList.toggle('k96',!!SK.k96);deck.classList.toggle('lit',!!SK.lit);LIT=!!SK.lit}
 
 /* settings and best scores, kept only in this browser */
-let S={m:'time',n:30,punct:false,guide:true,sound:true,stop:true,skin:'morph',fx:'wave',col:'#5ae6d2',bri:85,spd:4,v:2,lang:'en',prac:'words',tone:'classic',step:{en:0,ar:0},passed:{en:[],ar:[]}},PB={},HIST=[],KS={en:{},ar:{}};
+let S={m:'time',n:30,punct:false,guide:true,sound:true,stop:true,skin:'morph',fx:'wave',col:'#5ae6d2',bri:85,spd:4,v:2,lang:'en',prac:'words',tone:'classic',step:{en:0,ar:0},passed:{en:[],ar:[]},mine:{en:ORDER.en.slice(0,START),ar:ORDER.ar.slice(0,START)},fresh:{en:'',ar:''},skip:{en:'',ar:''},goal:{en:20,ar:15},auto:true},PB={},HIST=[],KS={en:{},ar:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('keystroke.settings')||'{}'));PB=JSON.parse(localStorage.getItem('keystroke.pb')||'{}')}catch(e){}
 try{const h=JSON.parse(localStorage.getItem('keystroke.hist')||'[]');if(Array.isArray(h))HIST=h;const k=JSON.parse(localStorage.getItem('keystroke.keys')||'{}');KS={en:k.en||{},ar:k.ar||{}}}catch(e){}
 const saveLog=()=>{try{localStorage.setItem('keystroke.hist',JSON.stringify(HIST));localStorage.setItem('keystroke.keys',JSON.stringify(KS))}catch(e){}};
 if(S.v!==2){
 S.skin='morph';S.fx='wave';S.v=2}
+if(!S.seenMine){S.seenMine=true;S.prac='mine';if(S.m==='quote'){S.m='time';S.n=30}}
 const save=()=>{try{localStorage.setItem('keystroke.settings',JSON.stringify(S));localStorage.setItem('keystroke.pb',JSON.stringify(PB))}catch(e){}};
 applySkin();
-const pbKey=()=>(S.lang==='en'&&S.prac==='words'?'':S.lang+'-'+S.prac+(S.prac==='steps'?S.step[S.lang]+1:'')+'-')+S.m+(S.m==='quote'?'':S.n)+(S.punct&&S.m!=='quote'&&S.prac==='words'?'p':'');
+const pbKey=()=>(S.lang==='en'&&S.prac==='words'?'':S.lang+'-'+S.prac+(S.prac==='steps'?S.step[S.lang]+1:S.prac==='mine'?[...S.mine[S.lang]].sort().join(''):'')+'-')+S.m+(S.m==='quote'?'':S.n)+(S.punct&&S.m!=='quote'&&S.prac==='words'?'p':'');
 
 /* sound, made live with Web Audio */
 let ac=null,master=null,noise=null;
@@ -386,6 +427,9 @@ function maker(){
   if(S.prac==='steps'){const all=known(),fresh=STEPS[S.lang][S.step[S.lang]],
     pool=bankAll().filter(w=>w.length>1&&[...w].every(c=>all.includes(c))),hot=pool.filter(w=>[...w].some(c=>fresh.includes(c)));
     return()=>{const r=Math.random();return r<.5&&hot.length>3?pick(hot):r<.7&&pool.length>7?pick(pool):drill(fresh,all)}}
+  if(S.prac==='mine'){const all=S.mine[S.lang],wk=weakKeys().map(x=>x[0]).filter(c=>all.includes(c)).slice(0,2).join(''),fr=S.fresh[S.lang],focus=(fr&&all.includes(fr)?fr:'')+wk||all,
+    pool=bankAll().filter(w=>w.length>1&&[...w].every(c=>all.includes(c))),hot=pool.filter(w=>[...w].some(c=>focus.includes(c)));
+    return()=>{const r=Math.random();return r<.5&&hot.length>3?pick(hot):r<.85&&pool.length>7?pick(pool):drill(focus,all)}}
   if(S.prac==='weak'){const wk=weakKeys().map(x=>x[0]);if(wk.length){const pool=[];
     for(const w of bankAll()){const n=[...w].filter(c=>wk.includes(c)).length;for(let i=0;i<n;i++)pool.push(w)}
     const few=new Set(pool).size<8,abc=STEPS[S.lang].join('');
@@ -431,18 +475,34 @@ function guide(){
   const m=charMap[ch];if(!m||!keyEl[m.code])return;keyEl[m.code].classList.add('next');
   if(m.sh){const left=keyEl[m.code].offsetLeft<keyEl.Enter.offsetLeft/2;keyEl[left?'ShiftRight':'ShiftLeft'].classList.add('next')}}
 /* letter steps and weak keys */
-function markKeys(){const on=S.prac==='steps'?known():null;for(const[code,k]of Object.entries(keyEl)){const c=S.lang==='ar'&&AR[code]?AR[code]:/^Key/.test(code)?[LAT[code][0]]:null;
+function markKeys(){const on=S.prac==='steps'?known():S.prac==='mine'?S.mine[S.lang]:null;deck.classList.toggle('pick',S.prac==='mine');for(const[code,k]of Object.entries(keyEl)){const c=S.lang==='ar'&&AR[code]?AR[code]:/^Key/.test(code)?[LAT[code][0]]:null;
   k.classList.toggle('off',!!(on&&(c?!c.some(x=>x.length===1&&on.includes(x)):LAT[code])))}}
 const spaced=s=>'<bdi><b>'+[...s].map(esc).join(' ')+'</b></bdi>';
-function coach(){const st=$('steps'),L=S.lang,i=S.step[L];st.hidden=S.prac!=='steps';let h='';
+const nextLetter=()=>{const L=S.lang,off=[...ORDER[L]].filter(c=>!S.mine[L].includes(c));return off.find(c=>!S.skip[L].includes(c))||off[0]||''};
+function setLetters(on,skip){const L=S.lang;S.mine[L]=[...ORDER[L]].filter(c=>on.includes(c)).join('');S.skip[L]=skip;S.fresh[L]='';save();newTest()}
+/* letters switched off by hand go to the back of the queue, so they are not added straight back */
+function toggleLetter(c){const L=S.lang,on=S.mine[L];if(!ORDER[L].includes(c))return;
+  if(on.includes(c)){if(on.length<3){$('coach').textContent='Keep at least two letters on.';return}setLetters(on.replace(c,''),S.skip[L].replace(c,'')+c)}
+  else setLetters(on+c,S.skip[L].replace(c,''))}
+function minePanel(){const L=S.lang,on=S.mine[L],nx=S.auto?nextLetter():'',tot=ORDER[L].length;$('mine').hidden=S.prac!=='mine';if(S.prac!=='mine')return;
+  $('tiles').dir=L==='ar'?'rtl':'ltr';
+  $('tiles').innerHTML=[...ORDER[L]].map(c=>{const v=KS[L][c],n=v?v[0]+v[1]:0,a=n>=3?Math.round(v[0]/n*100):null,o=on.includes(c);
+    return `<button data-c="${c}" class="${c===nx?'nxt':''}" aria-pressed="${o}" aria-label="${c}${a===null?'':', '+a+'% right'}${c===nx?', next to be added':''}" title="${a===null?'Not practised yet':a+'% right'}">${c}<i style="--a:${a||0}%;--b:${a>=95?'#0d8a72':a>=85?'#c98a12':'#d33a48'}"></i></button>`}).join('');
+  $('mCnt').textContent=`${on.length} of ${tot} letters on`;$('mBar').style.width=on.length/tot*100+'%';
+  $('gVal').textContent=S.goal[L]+' wpm';$('tAuto').setAttribute('aria-pressed',S.auto);
+  document.querySelectorAll('#sets button').forEach(b=>b.setAttribute('aria-pressed',[...setOf(b.dataset.k)].sort().join('')===[...on].sort().join('')))}
+const setOf=k=>k==='all'?ORDER[S.lang]:k==='home'?HOME[S.lang]:ORDER[S.lang].slice(0,START);
+function coach(){minePanel();const st=$('steps'),L=S.lang,i=S.step[L];st.hidden=S.prac!=='steps';let h='';
   if(S.prac==='steps'){
     st.innerHTML=STEPS[L].map((s,j)=>{const ok=S.passed[L].includes(j);return `<button data-i="${j}" class="${ok?'ok':''}" aria-pressed="${j===i}" aria-label="Step ${j+1}, ${s}${ok?', passed':''}"><small>${ok?'✓':j+1}</small><bdi>${[...s].join(' ')}</bdi></button>`}).join('');
     const b=st.children[i];if(b)st.scrollLeft=b.offsetLeft-st.offsetLeft-st.clientWidth/2+b.offsetWidth/2;
     h=`Step ${i+1} of ${STEPS[L].length}. New letters: ${spaced(STEPS[L][i])}. Get ${PASS}% accuracy to add the next set.`}
+  else if(S.prac==='mine'){const nx=nextLetter(),g=S.goal[L];
+    h=!S.auto?'Only the letters you chose will appear. Nothing is added by itself.':nx?`Get ${PASS}% accuracy at ${g} wpm to add the next letter: ${spaced(nx)}`:`Every letter is on. Get ${PASS}% accuracy at ${g} wpm and your speed goal goes up by 5.`}
   else if(S.prac==='weak'){const w=weakKeys();h=w.length?'Practising the letters you miss most: '+w.map(([c,r])=>`${spaced(c)} (${Math.round(r*100)}% missed)`).join(', ')+'.':'No weak keys yet. Type a few tests and the letters you miss will show up here.'}
   $('coach').innerHTML=h}
 function rec(c,ok){if(!c||!/\p{L}/u.test(c))return;c=c.toLowerCase();const v=KS[S.lang][c]||(KS[S.lang][c]=[0,0]);v[ok?0:1]++;if(v[0]+v[1]>150){v[0]/=2;v[1]/=2}}
-function next(){if(T.adv){S.step[S.lang]++;save()}newTest()}
+function next(){if(T.adv&&S.prac==='steps'){S.step[S.lang]++;save()}newTest()}
 function hint(c){
 const h=$('hint');h.className='hint'+(c?' caps':'');
   h.innerHTML=c?'Caps Lock is on':T.started?'Keep going. <kbd>Esc</kbd> restarts.':'Start typing to begin. <kbd>Tab</kbd> gives a new text.'}
@@ -584,7 +644,18 @@ function finish(){
     if(acc>=PASS&&T.good>=20){if(!S.passed[L].includes(i))S.passed[L].push(i);save();
       if(i<tot-1){T.adv=true;lab='Next step';msg=`Step ${i+1} passed. Next you add ${spaced(STEPS[L][i+1])}.`}else msg='Last step passed. You have practised every letter.'}
     else{lab='Try again';msg=acc>=PASS?'Type at least 20 correct keys to pass this step.':`Get ${PASS}% accuracy to pass step ${i+1}.`}}
-  $('rStep').innerHTML=msg;$('bNext').innerHTML=lab+' <kbd>Enter</kbd>';
+  let gate='';
+  if(S.prac==='mine'){const g=S.goal[L],bar=(n,v,t,u)=>`<div><span><span>${n}</span><span>${v}${u} of ${t}${u}</span></span><div class="meter"><i class="${v>=t?'':'low'}" style="width:${Math.min(100,v/t*100)}%"></i></div></div>`;
+    gate=bar('Accuracy',Math.floor(acc),PASS,'%')+bar('Speed',wpm,g,' wpm');
+    if(acc>=PASS&&wpm>=g&&T.good>=20){
+      if(!S.auto)msg='Goal reached with your letters.';
+      else{const c=nextLetter();
+        if(c){S.mine[L]+=c;S.skip[L]=S.skip[L].replace(c,'');S.fresh[L]=c;lab='Next test';msg=`Goal reached. New letter added: ${spaced(c)}`}
+        else if(g<120){S.goal[L]=Math.min(120,g+5);msg=`Goal reached. Your new speed goal is ${S.goal[L]} wpm.`}
+        else msg='Top speed goal reached with every letter.'}
+      save();markKeys()}
+    else msg=T.good<20?'Type at least 20 correct keys to reach the goal.':acc<PASS?'Slow down a little and aim for accuracy first.':'Accuracy is there. A little faster now.'}
+  $('rGate').innerHTML=gate;$('rStep').innerHTML=msg;$('bNext').innerHTML=lab+' <kbd>Enter</kbd>';
   if(T.keys>10){HIST.push({t:Date.now(),w:wpm,a:Math.floor(acc*10)/10,s:Math.round(s),l:L,p:S.prac});if(HIST.length>1000)HIST.shift()}
   saveLog();coach();history();
   kbEl.querySelectorAll('.next').forEach(k=>k.classList.remove('next'));
@@ -646,6 +717,12 @@ $('tones').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tone=b.
 $('pracs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.prac=b.dataset.p;if(S.prac!=='words'&&S.m==='quote'){S.m='words';S.n=25}save();newTest()};
 $('langs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;save();applySkin();measure();newTest();history()};
 $('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.step[S.lang]=+b.dataset.i;save();newTest()};
+$('tiles').onclick=e=>{const b=e.target.closest('button');if(b)toggleLetter(b.dataset.c)};
+kbEl.addEventListener('click',e=>{const k=e.target.closest('.k');if(!k||S.prac!=='mine')return;const c=k.dataset.c,a=S.lang==='ar'?AR[c]&&AR[c][0]:LAT[c]&&LAT[c][0];if(a&&a.length===1)toggleLetter(a)});
+$('sets').onclick=e=>{const b=e.target.closest('button');if(b)setLetters(setOf(b.dataset.k),'')};
+$('tAuto').onclick=()=>{S.auto=!S.auto;save();coach();focusIn()};
+const setGoal=d=>{S.goal[S.lang]=Math.max(5,Math.min(120,S.goal[S.lang]+d));save();coach();focusIn()};
+$('gDn').onclick=()=>setGoal(-5);$('gUp').onclick=()=>setGoal(5);
 $('tHist').onclick=()=>{const h=$('hist');h.hidden=!h.hidden;$('tHist').setAttribute('aria-expanded',!h.hidden);$('tHist').setAttribute('aria-pressed',!h.hidden);history();if(!h.hidden)h.scrollIntoView({block:'nearest'});focusIn()};
 let sure=0;$('hClear').onclick=()=>{const b=$('hClear');if(!sure){b.textContent='Click again to delete all progress';sure=setTimeout(()=>{sure=0;b.textContent='Clear progress'},4000);return}
   clearTimeout(sure);sure=0;b.textContent='Clear progress';HIST=[];KS={en:{},ar:{}};saveLog();history();coach()};
