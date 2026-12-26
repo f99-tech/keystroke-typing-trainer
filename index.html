@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keystroke typing trainer</title>
-<meta name="claude:search" content="A typing speed trainer with a glowing on-screen mechanical keyboard. Type the words shown and watch live words per minute and accuracy, hear a click on each correct key and a buzz on mistakes, then see results with a speed chart and your most-missed keys lit on the board. Wrong keys can hold the cursor until you press the right one. The default skin is a black 96% board in a gunmetal case with a rainbow RGB underglow; other skins and the lighting effect, colour, brightness and speed can be changed. Also called a typing test, WPM test or touch typing practice.">
+<meta name="claude:search" content="A typing speed trainer with a glowing on-screen mechanical keyboard. Type the words shown and watch live words per minute and accuracy, hear a click on each correct key and a buzz on mistakes, then see results with a speed chart and your most-missed keys lit on the board. Practise in English or Arabic with common words, step-by-step letter lessons that add a few letters at a time, or words built from your weakest keys, and follow progress over time. The default skin is a black 96% board in a gunmetal case with a rainbow RGB underglow; other skins and the lighting effect, colour, brightness and speed can be changed. Also called a typing test, WPM test or touch typing practice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Inter:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@500;600&family=Inter:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#eef4ef;--mute:#86a6a5;--dim:#4d7071;--acc:#ff6a4d;--bad:#ff4f5e;--good:#7ff0dc;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.09)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -37,7 +37,7 @@ kbd{font:500 12px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:6px
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--good),var(--acc));transform-origin:left}
 #box{position:relative;font:400 clamp(19px,2.5vw,27px)/1.6 'JetBrains Mono',monospace;height:4.8em;overflow:hidden;cursor:text;-webkit-mask-image:linear-gradient(180deg,#000 66%,rgba(0,0,0,.45));mask-image:linear-gradient(180deg,#000 66%,rgba(0,0,0,.45))}
 #words{position:relative;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-.w{display:inline-block;vertical-align:top;margin-right:.6em;height:1.6em}
+.w{display:inline-block;vertical-align:top;margin-inline-end:.6em;height:1.6em}
 .l{color:var(--dim);transition:color .08s}
 .l.ok{color:var(--ink)}
 .l.no{color:var(--bad)}
@@ -91,7 +91,7 @@ kbd{font:500 12px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:6px
 .k.bad .cap{--gl:rgba(255,79,94,.85)}
 .k.next .cap::after{content:'';position:absolute;inset:calc(var(--u)*-.035);border-radius:calc(var(--u)*.15);border:2px solid var(--acc);box-shadow:0 0 calc(var(--u)*.3) rgba(255,106,77,.55);animation:pulse 1.3s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
-.ht{position:absolute;left:calc(var(--u)*.09);right:calc(var(--u)*.09);top:calc(var(--u)*.04);bottom:calc(var(--u)*.16);border-radius:calc(var(--u)*.1);background:var(--bad);opacity:var(--h,0);transition:opacity .5s}
+.ht{position:absolute;left:calc(var(--u)*.09);right:calc(var(--u)*.09);top:calc(var(--u)*.04);bottom:calc(var(--u)*.16);border-radius:calc(var(--u)*.1);background:var(--bad);opacity:var(--heat,0);transition:opacity .5s}
 .lg{position:absolute;z-index:2;left:calc(var(--u)*.2);top:calc(var(--u)*.12);font:600 calc(var(--u)*.25)/1.08 Inter,sans-serif;color:var(--lc);white-space:pre;pointer-events:none}
 .m .lg,.a .lg{font-size:calc(var(--u)*.17);top:auto;bottom:calc(var(--u)*.26)}
 .hb{position:absolute;z-index:2;left:42%;width:16%;bottom:calc(var(--u)*.26);height:2px;border-radius:2px;background:var(--lc);opacity:.45}
@@ -100,17 +100,17 @@ kbd{font:500 12px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:6px
 .deck.lit .lg{text-shadow:0 0 calc(var(--u)*.12) var(--lc)}
 
 /* Morph 96 look: gunmetal case, black caps, white squared legends, knob on the left */
-.deck[data-skin=morph] .case{border-radius:calc(var(--u)*.12);background:linear-gradient(180deg,#686b70,#4a4d52 12%,#3a3d41 60%,#2c2e31);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.5),0 calc(var(--u)*.5) calc(var(--u)*1.1) rgba(0,0,0,.6)}
-.deck[data-skin=morph] .case::before{content:'';position:absolute;left:calc(var(--u)*-.3);top:calc(var(--u)*1.05);width:calc(var(--u)*.36);height:calc(var(--u)*.8);border-radius:calc(var(--u)*.1);background:repeating-linear-gradient(90deg,#1b1c1e 0 2px,#34363a 2px 4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 4px rgba(0,0,0,.6)}
-.deck[data-skin=morph] .case::after{content:'';position:absolute;left:calc(var(--u)*-.1);top:calc(var(--u)*.2);width:calc(var(--u)*.14);height:calc(var(--u)*.6);border-radius:3px;background:#111214}
-.deck[data-skin=morph] .plate{border-radius:calc(var(--u)*.06);background:#030304}
-.deck[data-skin=morph] .k:not(.bad){--c1:#1e1f22;--c2:#141517;--sd:#050506;--t1:#1b1c1f;--t2:#121315;--lc:#f4f5f7}
-.deck[data-skin=morph] .cap{inset:calc(var(--u)*.035);border-radius:calc(var(--u)*.08);box-shadow:inset 0 calc(var(--u)*-.07) 0 var(--sd),inset 0 1px 0 rgba(255,255,255,.14),0 calc(var(--u)*.05) calc(var(--u)*.08) rgba(0,0,0,.7)}
-.deck[data-skin=morph] .cap::before{border-radius:calc(var(--u)*.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.deck[data-skin=morph] .lg{left:0;right:0;top:calc(var(--u)*.11);bottom:auto;text-align:center;font:500 calc(var(--u)*.22)/1.2 'Chakra Petch',Inter,sans-serif;color:var(--lc);letter-spacing:.02em}
-.deck[data-skin=morph] .k.np .lg{font-size:calc(var(--u)*.2);line-height:1.35}
-.deck[data-skin=morph] .k.sp .lg{top:calc(var(--u)*.02);font-size:calc(var(--u)*.3)}
-.deck[data-skin=morph] .hb{display:none}
+.deck[data-base=morph] .case{border-radius:calc(var(--u)*.12);background:linear-gradient(180deg,#686b70,#4a4d52 12%,#3a3d41 60%,#2c2e31);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.5),0 calc(var(--u)*.5) calc(var(--u)*1.1) rgba(0,0,0,.6)}
+.deck[data-base=morph] .case::before{content:'';position:absolute;left:calc(var(--u)*-.3);top:calc(var(--u)*1.05);width:calc(var(--u)*.36);height:calc(var(--u)*.8);border-radius:calc(var(--u)*.1);background:repeating-linear-gradient(90deg,#1b1c1e 0 2px,#34363a 2px 4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 4px rgba(0,0,0,.6)}
+.deck[data-base=morph] .case::after{content:'';position:absolute;left:calc(var(--u)*-.1);top:calc(var(--u)*.2);width:calc(var(--u)*.14);height:calc(var(--u)*.6);border-radius:3px;background:#111214}
+.deck[data-base=morph] .plate{border-radius:calc(var(--u)*.06);background:#030304}
+.deck[data-base=morph] .k:not(.bad){--c1:#1e1f22;--c2:#141517;--sd:#050506;--t1:#1b1c1f;--t2:#121315;--lc:#f4f5f7}
+.deck[data-base=morph] .cap{inset:calc(var(--u)*.035);border-radius:calc(var(--u)*.08);box-shadow:inset 0 calc(var(--u)*-.07) 0 var(--sd),inset 0 1px 0 rgba(255,255,255,.14),0 calc(var(--u)*.05) calc(var(--u)*.08) rgba(0,0,0,.7)}
+.deck[data-base=morph] .cap::before{border-radius:calc(var(--u)*.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.deck[data-base=morph] .lg{left:0;right:0;top:calc(var(--u)*.11);bottom:auto;text-align:center;font:500 calc(var(--u)*.22)/1.2 'Chakra Petch',Inter,sans-serif;color:var(--lc);letter-spacing:.02em}
+.deck[data-base=morph] .k.np .lg{font-size:calc(var(--u)*.2);line-height:1.35}
+.deck[data-base=morph] .k.sp .lg{top:calc(var(--u)*.02);font-size:calc(var(--u)*.3)}
+.deck[data-base=morph] .hb{display:none}
 
 .deck[data-skin=carbon] .case{background:linear-gradient(180deg,#3a3d42,#23262a 40%,#16181b)}
 .deck[data-skin=carbon] .k:not(.bad){--c1:#3b3f45;--c2:#2c2f34;--sd:#151719;--t1:#41454b;--t2:#33363b;--lc:#e9ecef}
@@ -123,7 +123,41 @@ kbd{font:500 12px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:6px
 .deck[data-skin=snow] .k:not(.bad){--c1:#fff;--c2:#eceff2;--sd:#b9c0c8;--t1:#fff;--t2:#f3f5f7;--lc:#4a5562}
 .deck[data-skin=snow] .k.a:not(.bad){--c1:#ff8fb1;--c2:#f2678f;--sd:#a83a5a;--t1:#ff9fbb;--t2:#f77a9c;--lc:#fff}
 
-.rig{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.deck[data-skin=mwhite] .case{background:linear-gradient(180deg,#fff,#e3e6ea 12%,#d3d7dc 60%,#b9bec5)}
+.deck[data-skin=mwhite] .k:not(.bad){--c1:#fff;--c2:#e9ecef;--sd:#b4bac2;--t1:#fff;--t2:#f1f3f5;--lc:#2b3038}
+.deck[data-skin=mpink] .case{background:linear-gradient(180deg,#ffe3ec,#f7b9cd 12%,#ee9fb9 60%,#cf7c98)}
+.deck[data-skin=mpink] .k:not(.bad){--c1:#fff3f7;--c2:#fbdbe5;--sd:#d597ab;--t1:#fff8fa;--t2:#fde6ed;--lc:#7a2643}
+.deck[data-skin=mpink] .k.m:not(.bad),.deck[data-skin=mpink] .k.a:not(.bad){--c1:#f9b3c8;--c2:#f093af;--sd:#b85c7a;--t1:#fbc1d2;--t2:#f3a0b9;--lc:#5e1630}
+.deck[data-skin=violet] .case{background:linear-gradient(180deg,#54407f,#352758 40%,#221839)}
+.deck[data-skin=violet] .k:not(.bad){--c1:#e9e2fb;--c2:#d0c4f0;--sd:#9485c0;--t1:#f3eefe;--t2:#dcd2f5;--lc:#38285f}
+.deck[data-skin=violet] .k.m:not(.bad){--c1:#6b55a0;--c2:#55418a;--sd:#2f2255;--t1:#7861ae;--t2:#604b96;--lc:#efe9ff}
+.deck[data-skin=violet] .k.a:not(.bad){--c1:#ffd166;--c2:#f2b632;--sd:#a8770f;--t1:#ffdb85;--t2:#f7c04a;--lc:#3d2a00}
+
+.deck .k .cap .lg.ar{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;font-weight:600;font-size:calc(var(--u)*.3);line-height:1.1;top:calc(var(--u)*.08);letter-spacing:0}
+.en{position:absolute;z-index:2;right:calc(var(--u)*.17);bottom:calc(var(--u)*.2);font:600 calc(var(--u)*.16)/1 Inter,sans-serif;color:var(--lc);opacity:.6;pointer-events:none}
+.k.off .cap{filter:brightness(.5) saturate(.6)}
+.k.off .lg,.k.off .en{opacity:.35}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+#box.ar{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;font-weight:500}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px}
+.steps button{flex:none;min-height:44px;border:1px solid var(--line);background:var(--panel)}
+.steps button small{font-size:13px;opacity:.7}
+.steps button.ok small{color:var(--good);opacity:1}
+.steps button[aria-pressed=true]{background:#f3ebd8}
+.steps button.ok[aria-pressed=true] small{color:#0d6b5c}
+#coach{margin:0;font-size:15px;color:var(--mute)}
+#coach b{color:var(--ink)}
+#coach:empty,[hidden]{display:none!important}
+#rStep{margin:8px 0 0;font-size:15px;font-weight:600;color:var(--good)}
+#rStep:empty{display:none}
+#hist{padding:clamp(16px,2.4vw,26px);border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+#hist h2{margin:0 0 14px;font:700 22px/1.1 Sora,sans-serif}
+#hist h3{margin:0 0 6px;font:600 14px/1.2 Inter,sans-serif;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 28px;margin-bottom:18px}
+#hist .fig{min-height:170px}
+#hist .acts{margin-top:16px}
+.rig{display:flex;flex-wrap:wrap
+;gap:10px 14px;align-items:center;padding:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .rig .lbl{font-weight:600;color:var(--ink)}
 .rig label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
 .rig input[type=range]{width:110px;accent-color:var(--acc);min-height:44px}
@@ -143,7 +177,9 @@ kbd{font:500 12px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:6px
       <button data-m="time" data-n="15">15s</button><button data-m="time" data-n="30">30s</button><button data-m="time" data-n="60">60s</button><button data-m="words" data-n="25">25 words</button><button data-m="words" data-n="50">50 words</button><button data-m="quote" data-n="0">Quote</button>
     </div>
     <div class="seg" role="group" aria-label="Options">
+      <button id="tHist" aria-expanded="false">Progress</button>
       <button id="tStop">Stop on error</button>
+
       <button id="tPunct">Punctuation</button>
       <button id="tGuide">Key guide</button>
       <button id="tSound" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="sw" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="sLbl">Sound</span></button>
@@ -151,7 +187,19 @@ kbd{font:500 12px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:6px
   </div>
 </header>
 
+<div class="bar">
+  <div class="seg" id="pracs" role="group" aria-label="Practice type">
+    <button data-p="words">Words</button><button data-p="steps">Letter steps</button><button data-p="weak">Weak keys</button>
+  </div>
+  <div class="seg" id="langs" role="group" aria-label="Typing language">
+    <button data-l="en">English</button><button data-l="ar" lang="ar">العربية</button>
+  </div>
+</div>
+<div class="steps" id="steps" role="group" aria-label="Letter steps" hidden></div>
+<p id="coach"></p>
+
 <div class="live">
+
   <div class="stat"><b id="lWpm">0</b><small>words per minute</small></div>
   <div class="stat"><b id="lAcc" class="sm">100%</b><small>accuracy</small></div>
   <div class="stat"><b id="lTime" class="sm">30</b><small id="lTimeL">seconds left</small></div>
@@ -171,6 +219,8 @@ kbd{font:500 12px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:6px
     <div class="big"><span id="rWpm">0</span><small>wpm</small></div>
     <div class="accb"><span id="rAcc">0%</span><small>accuracy</small></div>
     <p id="rPb"></p>
+    <p id="rStep"></p>
+
   </div>
   <div>
     <div class="leg"><span><i style="background:#f3ebd8"></i>speed</span><span><i style="background:#3f8f92"></i>raw</span><span><i style="background:var(--bad);width:8px;height:8px;border-radius:50%"></i>mistakes</span></div>
@@ -186,13 +236,33 @@ kbd{font:500 12px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:6px
   <div class="acts"><button class="pri" id="bNext">Next test <kbd>Enter</kbd></button><button id="bAgain">Retry this text</button></div>
 </section>
 
-<div class="deck"><div class="case"><div class="plate" id="plate"><canvas id="glow"></canvas><div id="kb"></div></div></div></div>
+<section id="hist" hidden>
+  <h2>Your progress</h2>
+  <div class="two">
+    <div><h3>Speed, words per minute</h3><div class="fig"><svg id="hW" aria-label="Speed for each test"></svg></div></div>
+    <div><h3>Accuracy, percent</h3><div class="fig"><svg id="hA" aria-label="Accuracy for each test"></svg></div></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Tests</dt><dd id="hN">0</dd></div>
+    <div><dt>Average speed, last 10</dt><dd id="hAvg">–</dd></div>
+    <div><dt>Average accuracy, last 10</dt><dd id="hAcc">–</dd></div>
+    <div><dt>Time practised</dt><dd id="hT">0 min</dd></div>
+    <div><dt>Weakest keys</dt><dd id="hK">None yet</dd></div>
+  </dl>
+  <div class="acts"><button id="hClear">Clear progress</button></div>
+</section>
+
+<div class="deck"><div class="case">
+<div class="plate" id="plate"><canvas id="glow"></canvas><div id="kb"></div></div></div></div>
 
 <div class="rig">
-  <span class="lbl">Keyboard</span>
-  <div class="seg" id="skins" role="group" aria-label="Keyboard skin"></div>
-  <span class="lbl">Lighting</span>
-  <div class="seg" id="fxs" role="group" aria-label="Lighting effect"></div>
+  <div class="grp"><span class="lbl">Keyboard</span>
+  <div class="seg" id="skins" role="group" aria-label="Keyboard skin"></div></div>
+  <div class="grp"><span class="lbl">Key sound</span>
+  <div class="seg" id="tones" role="group" aria-label="Key sound"></div></div>
+  <div class="grp"><span class="lbl">Lighting</span>
+
+  <div class="seg" id="fxs" role="group" aria-label="Lighting effect"></div></div>
   <label>Colour <input type="color" id="rgbCol"></label>
   <label>Brightness <input type="range" id="rgbBri" min="0" max="100"></label>
   <label>Speed <input type="range" id="rgbSpd" min="1" max="10"></label>
@@ -209,7 +279,16 @@ const deck=document.querySelector('.deck'),caseEl=document.querySelector('.case'
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const WORDS='the be of and to in he have it that for they with as not on she at by this we you do but from or which one would all will there say who make when can more if no out other so what time up go about than into could state only new year some take come these know see use get like then first any work now may such give over think most even find day also after way many must look before great back through long where much should well people down own just because good each those feel seem how high too place little world very still hand old life tell write become here show house both between need mean call under last right move thing school never same another begin while number part turn real leave might want point form off child few small since ask late home large person end open follow during present without again hold around possible head word program problem lead system set order eye plan run keep face fact group play stand early course change help line light ocean river music water quick bright simple future garden window planet signal rhythm silver pixel memory engine travel summer winter coffee orbit motion desert city road north south paper story friend family color voice table green circle sound power river machine morning evening island forest letter answer'.split(' ');
 const QUOTES=['Every keystroke is a small decision. Make enough good ones in a row and speed stops being something you chase; it becomes something you notice.','The sea does not hurry, yet it reaches every shore. Steady hands on the home row work the same way, one quiet letter at a time.','Build the machine slowly, test it often, and keep the cables tidy. A clean desk makes room for a clear mind and a faster pair of hands.','Accuracy first, speed second. The fingers learn what the eyes stop worrying about, and the rhythm arrives the moment you stop forcing it.','Late at night the city goes quiet, the monitor glows, and the only sound left is the soft rain of keys under patient fingers.','A good habit is a promise you keep to yourself every day. Ten focused minutes now will carry you further than an hour of half attention.','The desert wind moves the dunes a little each night. Nobody sees it happen, but by spring the whole horizon has changed its shape.'];
+const EXTRA='quiet quite question equal quality zero size prize lazy jazz fuzzy box next exam extra fix mix job join enjoy major object vivid five seven above believe brave happy maybe busy type copy happen simply'.split(' ');
+const WORDS_AR='من في على إلى عن مع هذا هذه ذلك تلك كان كانت يكون هو هي هم نحن أنت أنا كل بعض غير بين بعد قبل عند حتى ثم أو لا ما لم لن قد كيف متى أين لماذا ماذا نعم يوم ليلة شهر سنة وقت ساعة صباح مساء بيت باب نافذة غرفة مدينة شارع طريق بلد أرض سماء بحر نهر جبل شمس قمر نجم مطر ريح نار ماء خبز طعام قهوة شاي حليب تفاح تمر كتاب قلم ورق درس مدرسة معلم طالب علم عمل كلمة حرف لغة سؤال جواب فكرة قصة خبر صديق أخ أخت أب أم ابن بنت رجل امرأة طفل ناس عائلة قلب يد عين رأس وجه صوت لون أبيض أسود أحمر أخضر أزرق كبير صغير طويل قصير جديد قديم جميل سريع بطيء سهل صعب قوي حار بارد كتب قرأ ذهب جاء رأى سمع قال فعل أخذ أكل شرب نام لعب فتح بدأ وصل عرف حب سفر سيارة طائرة قطار سفينة هاتف حاسوب شاشة لعبة مفتاح ضوء ظل حلم سلام حياة عالم مكان زمن بداية نهاية حديقة شجرة زهرة طير حصان قطة سمك أسد هواء شتاء صيف ربيع خريف مال سوق ثوب لباس ملك شمال جنوب شرق غرب بيان سمين نسيم تين بنت بيت شمس شباك سكين مسكن ثلج غابة صغار ضيف فضة ظهر حظ نظر لذيذ لؤلؤ مائة شيء جزء هدوء بئر رئيس آمن آخر قرآن إذا إنسان إيمان'.split(' ');
+const QUOTES_AR=['كل يوم تتدرب فيه قليلا يقربك خطوة من السرعة التي تريدها، فلا تستعجل النتيجة واستمتع بالطريق.','الدقة أولا ثم السرعة، فالأصابع تتعلم مكان الحروف حين نمنحها الوقت الكافي والهدوء.','جلس البحار قرب الشاطئ يراقب الموج، وكتب في دفتره أن البحر لا يتعب من المحاولة.','في الصباح الباكر تفتح المدينة نوافذها، وتفوح رائحة القهوة من البيوت القديمة في آخر الشارع.','من يزرع شجرة صغيرة اليوم يجلس في ظلها غدا، وكذلك العادة الجيدة تكبر مع الصبر.'];
+/* Arabic letters by physical key (Windows Arabic 101), so no system language switch is needed */
+const AR={Backquote:['ذ',''],KeyQ:['ض',''],KeyW:['ص',''],KeyE:['ث',''],KeyR:['ق',''],KeyT:['ف','لإ'],KeyY:['غ','إ'],KeyU:['ع',''],KeyI:['ه',''],KeyO:['خ',''],KeyP:['ح','؛'],BracketLeft:['ج','<'],BracketRight:['د','>'],KeyA:['ش',''],KeyS:['س',''],KeyD:['ي',''],KeyF:['ب',''],KeyG:['ل','لأ'],KeyH:['ا','أ'],KeyJ:['ت',''],KeyK:['ن','،'],KeyL:['م',''],Semicolon:['ك',':'],Quote:['ط','"'],KeyZ:['ئ',''],KeyX:['ء',''],KeyC:['ؤ',''],KeyV:['ر',''],KeyB:['لا','لآ'],KeyN:['ى','آ'],KeyM:['ة',''],Comma:['و',','],Period:['ز','.'],Slash:['ظ','؟']};
+/* each step adds these letters to the ones before it */
+const STEPS={en:['fj','dk','sla','gh','ei','ru','to','nm','wc','yp','bv','xqz'],ar:['بت','ين','سم','لا','شك','هع','قف','رو','دج','حخ','ةى','ثغ','صض','زط','ءؤئ','ذظ','أإآ']};
+const PASS=90;
 const R=[
+
  [['Backquote','`~'],['Digit1','1!'],['Digit2','2@'],['Digit3','3#'],['Digit4','4$'],['Digit5','5%'],['Digit6','6^'],['Digit7','7&'],['Digit8','8*'],['Digit9','9('],['Digit0','0)'],['Minus','-_'],['Equal','=+'],['Backspace','Backspace',2,'m']],
  [['Tab','Tab',1.5,'m'],...'qwertyuiop'.split('').map(c=>['Key'+c.toUpperCase(),c+c.toUpperCase()]),['BracketLeft','[{'],['BracketRight',']}'],['Backslash','\\|',1.5]],
  [['CapsLock','Caps',1.75,'m'],...'asdfghjkl'.split('').map(c=>['Key'+c.toUpperCase(),c+c.toUpperCase()]),['Semicolon',';:'],['Quote','\'"'],['Enter','Enter',2.25,'a']],
@@ -229,37 +308,45 @@ const K96={rows:[
 ],ys:[0,1.25,2.25,3.25,4.25,5.25],h:6.25,strip:{x:15.03,y:1.3,w:.19,h:2.9}};
 const K60={rows:R,ys:[0,1,2,3,4],h:5};
 const MORPH_MOD={Backspace:'⟵',Tab:'⇆',CapsLock:'Caps',Enter:'↵',ShiftLeft:'⇧',ShiftRight:'⇧',ControlLeft:'Ctrl',MetaLeft:'⊞',AltLeft:'Alt',Space:'—'};
-const SKINS=[{id:'morph',n:'Morph 96',k96:true,glow:.95},{id:'teal',n:'Teal desk'},{id:'carbon',n:'Carbon',lit:true},{id:'retro',n:'Retro beige'},{id:'snow',n:'Snow'}];
+const SKINS=[{id:'morph',n:'Morph 96',k96:true,glow:.95},{id:'mwhite',n:'Morph White',base:'morph',k96:true,glow:.95},{id:'mpink',n:'Morph Pink',base:'morph',k96:true,glow:.95},{id:'violet',n:'Violet'},{id:'teal',n:'Teal desk'},{id:'carbon',n:'Carbon',lit:true},{id:'retro',n:'Retro beige'},{id:'snow',n:'Snow'}];
+const TONES=[['classic','Classic'],['clicky','Clicky'],['thocky','Thocky'],['silent','Silent']];
 const FX=[['static','Static'],['breathing','Breathing'],['wave','Rainbow wave'],['cycle','Colour cycle'],['reactive','Reactive'],['off','Off']];
 const keyEl={},charMap={' ':{code:'Space',sh:false}},center={};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAT={};R.flat().forEach(([c,l,w,t])=>{if(t===undefined)LAT[c]=l});
 let LAY=K96,SK=SKINS[0];
 function build(){
-  for(const k in keyEl)delete keyEl[k];for(const k in center)delete center[k];
-  const morph=SK.id==='morph';let h='';
+  for(const k in keyEl)delete keyEl[k];for(const k in center)delete center[k];for(const k in charMap)delete charMap[k];charMap[' ']={code:'Space',sh:false};
+  const morph=(SK.base||SK.id)==='morph';let h='';
   LAY.rows.forEach((row,ri)=>{let x=0;const y=LAY.ys[ri];
     for(const[code,lg,w,t,kh]of row){const kw=w||1;
       if(code==='_'){x+=kw;continue}
       const mod=t!==undefined;let label;
       if(morph){label=mod?(MORPH_MOD[code]||lg):(/^Key/.test(code)?lg[1]:lg[0]+' '+lg[1])}
       else if(mod)label=lg;else if(/^Key/.test(code))label=lg[1];else label=lg[1]+'\n'+lg[0];
-      if(!mod){charMap[lg[0]]={code,sh:false};charMap[lg[1]]={code,sh:true}}
-      h+=`<div class="k ${t||''}${code==='Space'?' sp':''}" data-c="${code}" style="--x:${x};--y:${y};--w:${kw};--h:${kh||1}"><div class="cap"><span class="ht"></span>${code==='KeyF'||code==='KeyJ'?'<span class="hb"></span>':''}<span class="lg">${esc(label)}</span></div></div>`;
+      const ar=S.lang==='ar'&&!mod&&AR[code];
+      if(ar){label=ar[0]+(/[أإآ]/.test(ar[1])&&ar[1].length===1?' '+ar[1]:'');ar.forEach((c,i)=>{if(c.length===1)charMap[c]={code,sh:!!i}})}
+      else if(!mod){charMap[lg[0]]={code,sh:false};charMap[lg[1]]={code,sh:true}}
+
+      h+=`<div class="k ${t||''}${code==='Space'?' sp':''}" data-c="${code}" style="--x:${x};--y:${y};--w:${kw};--h:${kh||1}"><div class="cap"><span class="ht"></span>${code==='KeyF'||code==='KeyJ'?'<span class="hb"></span>':''}<span class="lg${ar?' ar':''}">${esc(label)}</span>${ar?`<span class="en">${esc(/^Key/.test(code)?lg[1]:lg[0])}</span>`:''}</div></div>`;
       x+=kw}});
   const s=LAY.strip;
   if(s)h+=`<div class="strip" style="left:calc(var(--u)*${s.x});top:calc(var(--u)*${s.y});width:calc(var(--u)*${s.w});height:calc(var(--u)*${s.h})">${'<i></i>'.repeat(7)}</div>`;
   kbEl.innerHTML=h;kbEl.style.setProperty('--rows',LAY.h);
   kbEl.querySelectorAll('.k').forEach(k=>keyEl[k.dataset.c]=k)}
 let LT=0,LIT=false;const pressT={};
-function applySkin(){SK=SKINS.find(s=>s.id===S.skin)||SKINS[0];S.skin=SK.id;LAY=SK.k96?K96:K60;build();deck.dataset.skin=SK.id;caseEl.classList.toggle('k96',!!SK.k96);deck.classList.toggle('lit',!!SK.lit);LIT=!!SK.lit}
+function applySkin(){SK=SKINS.find(s=>s.id===S.skin)||SKINS[0];S.skin=SK.id;LAY=SK.k96?K96:K60;build();deck.dataset.skin=SK.id;deck.dataset.base=SK.base||SK.id;caseEl.classList.toggle('k96',!!SK.k96);deck.classList.toggle('lit',!!SK.lit);LIT=!!SK.lit}
 
 /* settings and best scores, kept only in this browser */
-let S={m:'time',n:30,punct:false,guide:true,sound:true,stop:true,skin:'morph',fx:'wave',col:'#5ae6d2',bri:85,spd:4,v:2},PB={};
+let S={m:'time',n:30,punct:false,guide:true,sound:true,stop:true,skin:'morph',fx:'wave',col:'#5ae6d2',bri:85,spd:4,v:2,lang:'en',prac:'words',tone:'classic',step:{en:0,ar:0},passed:{en:[],ar:[]}},PB={},HIST=[],KS={en:{},ar:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('keystroke.settings')||'{}'));PB=JSON.parse(localStorage.getItem('keystroke.pb')||'{}')}catch(e){}
-if(S.v!==2){S.skin='morph';S.fx='wave';S.v=2}
+try{const h=JSON.parse(localStorage.getItem('keystroke.hist')||'[]');if(Array.isArray(h))HIST=h;const k=JSON.parse(localStorage.getItem('keystroke.keys')||'{}');KS={en:k.en||{},ar:k.ar||{}}}catch(e){}
+const saveLog=()=>{try{localStorage.setItem('keystroke.hist',JSON.stringify(HIST));localStorage.setItem('keystroke.keys',JSON.stringify(KS))}catch(e){}};
+if(S.v!==2){
+S.skin='morph';S.fx='wave';S.v=2}
 const save=()=>{try{localStorage.setItem('keystroke.settings',JSON.stringify(S));localStorage.setItem('keystroke.pb',JSON.stringify(PB))}catch(e){}};
 applySkin();
-const pbKey=()=>S.m+(S.m==='quote'?'':S.n)+(S.punct&&S.m!=='quote'?'p':'');
+const pbKey=()=>(S.lang==='en'&&S.prac==='words'?'':S.lang+'-'+S.prac+(S.prac==='steps'?S.step[S.lang]+1:'')+'-')+S.m+(S.m==='quote'?'':S.n)+(S.punct&&S.m!=='quote'&&S.prac==='words'?'p':'');
 
 /* sound, made live with Web Audio */
 let ac=null,master=null,noise=null;
@@ -276,7 +363,13 @@ function snd(kind){
     [196,209].forEach(f=>{const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+.17);env(g,t,.085,.21,.006);o.connect(g).connect(lp);o.start(t);o.stop(t+.23)});
     const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);env(g,t,.3,.14);o.connect(g).connect(master);o.start(t);o.stop(t+.16);return}
   if(kind==='done'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),s=t+i*.075;o.type='sine';o.frequency.value=f;env(g,s,.1,.55,.01);o.connect(g).connect(master);o.start(s);o.stop(s+.6)});return}
+  if(S.tone==='silent')return;
   const sp=kind==='space',soft=kind==='soft';
+  if(S.tone!=='classic'){
+    const c=S.tone==='clicky',v=soft?.4:1,hit=(at,f,peak,dur)=>{const n=a.createBufferSource(),b=a.createBiquadFilter(),g=a.createGain();n.buffer=noise;b.type='bandpass';b.frequency.value=f*(.93+Math.random()*.14);b.Q.value=c?1.8:.8;env(g,at,peak*v,dur,.001);n.connect(b).connect(g).connect(master);n.start(at,Math.random()*.12);n.stop(at+dur+.02)};
+    if(c){hit(t,sp?3600:5200,.5,.018);hit(t+.014,sp?2600:3900,.38,.022)}else hit(t,sp?480:760,.7,.06);
+    const o=a.createOscillator(),g=a.createGain(),f=(sp?.72:1)*(c?210:118)*(.95+Math.random()*.1);o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+.08);env(g,t,(c?.07:.45)*v,c?.05:.12,.002);o.connect(g).connect(master);o.start(t);o.stop(t+.15);return}
+
   const n=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();n.buffer=noise;bp.type='bandpass';bp.frequency.value=(sp?1300:2500)+Math.random()*700;bp.Q.value=.9;
   env(g,t,soft?.1:.3,.045,.001);n.connect(bp).connect(g).connect(master);n.start(t,Math.random()*.15);n.stop(t+.06);
   const o=a.createOscillator(),g2=a.createGain();o.type='sine';o.frequency.setValueAtTime(sp?95:150+Math.random()*35,t);o.frequency.exponentialRampToValueAtTime(65,t+.07);env(g2,t,soft?.06:sp?.32:.2,sp?.11:.08,.002);o.connect(g2).connect(master);o.start(t);o.stop(t+.13)}
@@ -284,31 +377,48 @@ function snd(kind){
 /* test state */
 let T;
 const pick=a=>a[Math.random()*a.length|0];
-function gen(n){const out=[];let prev='';for(let i=0;i<n;i++){let w;do{w=pick(WORDS)}while(w===prev);prev=w;out.push(w)}return S.punct?punct(out):out}
+const bank=()=>S.lang==='ar'?WORDS_AR:WORDS;
+const bankAll=()=>S.lang==='ar'?WORDS_AR:WORDS.concat(EXTRA);
+const known=()=>STEPS[S.lang].slice(0,S.step[S.lang]+1).join('');
+function weakKeys(){return Object.entries(KS[S.lang]).filter(([,v])=>v[1]>0&&v[0]+v[1]>=3).map(([c,v])=>[c,v[1]/(v[0]+v[1])]).sort((a,b)=>b[1]-a[1]).slice(0,5)}
+function drill(fresh,all){let s='';const n=2+(Math.random()*4|0);for(let i=0;i<n;i++)s+=pick(Math.random()<.55?fresh:all);return s}
+function maker(){
+  if(S.prac==='steps'){const all=known(),fresh=STEPS[S.lang][S.step[S.lang]],
+    pool=bankAll().filter(w=>w.length>1&&[...w].every(c=>all.includes(c))),hot=pool.filter(w=>[...w].some(c=>fresh.includes(c)));
+    return()=>{const r=Math.random();return r<.5&&hot.length>3?pick(hot):r<.7&&pool.length>7?pick(pool):drill(fresh,all)}}
+  if(S.prac==='weak'){const wk=weakKeys().map(x=>x[0]);if(wk.length){const pool=[];
+    for(const w of bankAll()){const n=[...w].filter(c=>wk.includes(c)).length;for(let i=0;i<n;i++)pool.push(w)}
+    const few=new Set(pool).size<8,abc=STEPS[S.lang].join('');
+    return()=>pool.length&&Math.random()<(few?.5:.88)?pick(pool):few?drill(wk,abc):pick(bank())}}
+  return()=>pick(bank())}
+const punctOn=()=>S.punct&&S.prac==='words';
+function gen(n){const out=[],mk1=maker();let prev='';for(let i=0;i<n;i++){let w,k=0;do{w=mk1()}while(w===prev&&k++<9);prev=w;out.push(w)}
+  if(!punctOn())return out;const p=punct(out);return S.lang==='ar'?p.map(w=>w.replace(/["()]/g,'').replace(',','،').replace(';','؛').replace('?','؟')):p}
+
 let capNext=true;
 function punct(list){return list.map(w=>{let x=w;if(Math.random()<.06)x=String(Math.random()*1000|0);if(capNext){x=x[0].toUpperCase()+x.slice(1);capNext=false}const p=Math.random();
   if(p<.09)x+=',';else if(p<.15){x+='.';capNext=true}else if(p<.18){x+='?';capNext=true}else if(p<.2)x='"'+x+'"';else if(p<.22)x='('+x+')';else if(p<.24)x+=';';return x})}
 function newTest(same){
   let words;
   if(same&&T)words=T.words.slice();
-  else if(S.m==='quote')words=pick(QUOTES).split(' ');
-  else{capNext=true;words=gen(S.m==='time'?110:S.n);if(S.punct&&S.m==='words'&&!/[.?]$/.test(words[words.length-1]))words[words.length-1]=words[words.length-1].replace(/[,;]$/,'')+'.'}
+  else if(S.m==='quote')words=pick(S.lang==='ar'?QUOTES_AR:QUOTES).split(' ');
+  else{capNext=true;words=gen(S.m==='time'?110:S.n);if(punctOn()&&S.m==='words'&&!/[.?؟]$/.test(words[words.length-1]))words[words.length-1]=words[words.length-1].replace(/[,;،؛]$/,'')+'.'}
   T={words,typed:[''],idx:0,started:false,done:false,t0:0,keys:0,good:0,errs:0,extra:0,missed:0,samples:[],sec:0,secKeys:0,secErr:0,errMap:{},shown:0};
-  app.classList.remove('done');
+  app.classList.remove('done');wordsEl.dir=S.lang==='ar'?'rtl':'ltr';box.classList.toggle('ar',S.lang==='ar');
   wordsEl.innerHTML=words.map((w,i)=>`<span class="w">${wordHTML(i)}</span>`).join('')+'<i id="caret" class="idle"></i>';
   wordsEl.style.transform='translateY(0)';
-  for(const k of Object.values(keyEl)){k.style.removeProperty('--h');k.classList.remove('bad')}
+  for(const k of Object.values(keyEl)){k.style.removeProperty('--heat');k.classList.remove('bad')}
   $('lWpm').textContent='0';$('lAcc').textContent='100%';$('prog').style.width='0';
   $('lTime').textContent=S.m==='time'?S.n:'0/'+words.length;$('lTimeL').textContent=S.m==='time'?'seconds left':'words done';
   $('lBest').textContent=PB[pbKey()]?PB[pbKey()]+'':'–';
-  hint();syncUI();requestAnimationFrame(()=>{place();guide()});focusIn()}
+  hint();syncUI();coach();markKeys();requestAnimationFrame(()=>{place();guide()});focusIn()}
 function wordHTML(i){const w=T.words[i],t=T.typed[i]||'';let h='';
   for(let j=0;j<w.length;j++)h+=`<span class="l${j<t.length?(t[j]===w[j]?' ok':' no'):''}">${esc(w[j])}</span>`;
   for(let j=w.length;j<t.length;j++)h+=`<span class="l ex">${esc(t[j])}</span>`;return h}
 const WE=i=>wordsEl.children[i];
 function redraw(i){const el=WE(i);if(!el||el.id==='caret')return;el.innerHTML=wordHTML(i);el.classList.toggle('miss',i<T.idx&&T.typed[i]!==T.words[i])}
 function place(){const el=WE(T.idx),c=$('caret');if(!el||!c)return;const ls=el.children,n=(T.typed[T.idx]||'').length;let x,y;
-  if(n<ls.length){x=ls[n].offsetLeft;y=ls[n].offsetTop}else{const l=ls[ls.length-1];x=l.offsetLeft+l.offsetWidth;y=l.offsetTop}
+  const rtl=S.lang==='ar',l=ls[Math.min(n,ls.length-1)];x=l.offsetLeft+((n<ls.length)===rtl?l.offsetWidth:0);y=l.offsetTop;
   c.style.transform=`translate(${x}px,${y}px)`;
   const lh=el.offsetHeight||1,line=Math.round(el.offsetTop/lh);wordsEl.style.transform=`translateY(${-Math.max(0,line-1)*lh}px)`}
 let idleT=0;
@@ -320,7 +430,21 @@ function guide(){
   if(ch==='Backspace'){keyEl.Backspace.classList.add('next');return}
   const m=charMap[ch];if(!m||!keyEl[m.code])return;keyEl[m.code].classList.add('next');
   if(m.sh){const left=keyEl[m.code].offsetLeft<keyEl.Enter.offsetLeft/2;keyEl[left?'ShiftRight':'ShiftLeft'].classList.add('next')}}
-function hint(c){const h=$('hint');h.className='hint'+(c?' caps':'');
+/* letter steps and weak keys */
+function markKeys(){const on=S.prac==='steps'?known():null;for(const[code,k]of Object.entries(keyEl)){const c=S.lang==='ar'&&AR[code]?AR[code]:/^Key/.test(code)?[LAT[code][0]]:null;
+  k.classList.toggle('off',!!(on&&(c?!c.some(x=>x.length===1&&on.includes(x)):LAT[code])))}}
+const spaced=s=>'<bdi><b>'+[...s].map(esc).join(' ')+'</b></bdi>';
+function coach(){const st=$('steps'),L=S.lang,i=S.step[L];st.hidden=S.prac!=='steps';let h='';
+  if(S.prac==='steps'){
+    st.innerHTML=STEPS[L].map((s,j)=>{const ok=S.passed[L].includes(j);return `<button data-i="${j}" class="${ok?'ok':''}" aria-pressed="${j===i}" aria-label="Step ${j+1}, ${s}${ok?', passed':''}"><small>${ok?'✓':j+1}</small><bdi>${[...s].join(' ')}</bdi></button>`}).join('');
+    const b=st.children[i];if(b)st.scrollLeft=b.offsetLeft-st.offsetLeft-st.clientWidth/2+b.offsetWidth/2;
+    h=`Step ${i+1} of ${STEPS[L].length}. New letters: ${spaced(STEPS[L][i])}. Get ${PASS}% accuracy to add the next set.`}
+  else if(S.prac==='weak'){const w=weakKeys();h=w.length?'Practising the letters you miss most: '+w.map(([c,r])=>`${spaced(c)} (${Math.round(r*100)}% missed)`).join(', ')+'.':'No weak keys yet. Type a few tests and the letters you miss will show up here.'}
+  $('coach').innerHTML=h}
+function rec(c,ok){if(!c||!/\p{L}/u.test(c))return;c=c.toLowerCase();const v=KS[S.lang][c]||(KS[S.lang][c]=[0,0]);v[ok?0:1]++;if(v[0]+v[1]>150){v[0]/=2;v[1]/=2}}
+function next(){if(T.adv){S.step[S.lang]++;save()}newTest()}
+function hint(c){
+const h=$('hint');h.className='hint'+(c?' caps':'');
   h.innerHTML=c?'Caps Lock is on':T.started?'Keep going. <kbd>Esc</kbd> restarts.':'Start typing to begin. <kbd>Tab</kbd> gives a new text.'}
 
 /* scoring */
@@ -372,7 +496,7 @@ function char(c,code){
   if(!T||T.done)return;if(!T.started)start();au();typing();
   const w=T.words[T.idx],t=T.typed[T.idx]||'',kc=code||(charMap[c]&&charMap[c].code);
   if(S.stop){const exp=t.length<w.length?w[t.length]:' ';
-    if(c!==exp){T.keys++;T.secKeys++;T.errs++;T.secErr++;bump(exp);snd('err');err();ripple(kc||'Space',true);flash(kc||'Space',true,170);hit(t.length);liveStats();return}}
+    if(c!==exp){T.keys++;T.secKeys++;T.errs++;T.secErr++;bump(exp);rec(exp,false);snd('err');err();ripple(kc||'Space',true);flash(kc||'Space',true,170);hit(t.length);liveStats();return}}
   if(c===' '){
     if(!t.length)return;T.keys++;T.secKeys++;
     if(t.length<w.length){T.errs++;T.secErr++;T.missed+=w.length-t.length;bump(w[t.length]);snd('err');err();ripple('Space',true);if(!code)flash('Space',true);else flash('Space',true,160)}
@@ -382,6 +506,7 @@ function char(c,code){
     if(S.m==='time'&&T.words.length-T.idx<40){const more=gen(40);const s=T.words.length;T.words.push(...more);wordsEl.querySelector('#caret').insertAdjacentHTML('beforebegin',more.map((_,i)=>`<span class="w">${wordHTML(s+i)}</span>`).join(''))}
   }else{
     if(t.length>=w.length+10)return;T.keys++;T.secKeys++;const exp=w[t.length];T.typed[T.idx]=t+c;
+    rec(exp,c===exp);
     if(c===exp){T.good++;snd('key');ripple(kc,false);if(!code)flash(kc)}
     else{T.errs++;T.secErr++;if(exp===undefined)T.extra++;bump(exp===undefined?' ':exp);snd('err');err();ripple(kc,true);flash(kc,true,170)}
     redraw(T.idx);
@@ -397,18 +522,25 @@ function back(word){
   else if(T.idx>0&&T.typed[T.idx-1]!==T.words[T.idx-1]){T.idx--;if(word)T.typed[T.idx]='';redraw(T.idx+1)}
   else return;
   redraw(T.idx);snd('soft');place();guide()}
+/* turn a key press into a character, whatever language Windows is set to */
+function typed(e){const k=e.key,isAr=/[\u0600-\u06ff\ufef5-\ufefc]/.test(k),i=e.shiftKey?1:0;
+  if(k.length!==1&&!isAr)return '';
+  if(S.lang==='ar'){if(/^[\u0621-\u064a،؛؟]$/.test(k))return k;const m=AR[e.code];if(m)return m[i]||m[0];return isAr&&LAT[e.code]?LAT[e.code][i]:k}
+  return isAr&&LAT[e.code]?LAT[e.code][i]:k}
+function feed(ch,code){if(ch.length>1&&T.words[T.idx].startsWith(ch,(T.typed[T.idx]||'').length))for(const c of ch)char(c,code);else char(ch,code)}
 const held=new Set();
+
 addEventListener('keydown',e=>{
   const k=keyEl[e.code];pressT[e.code]=performance.now();if(k){k.classList.add('down');held.add(e.code)}
   if(e.getModifierState)hint(e.getModifierState('CapsLock'));
   const ae=document.activeElement,onBtn=ae&&ae.tagName==='BUTTON';
   if(e.key==='Escape'){e.preventDefault();newTest();return}
   if(e.key==='Tab'&&!(onBtn&&!T.started)){e.preventDefault();newTest();return}
-  if(T.done){if(e.key==='Enter'&&!onBtn){e.preventDefault();newTest()}return}
+  if(T.done){if(e.key==='Enter'&&!onBtn){e.preventDefault();next()}return}
   if(e.ctrlKey&&e.key==='Backspace'||e.altKey&&e.key==='Backspace'){e.preventDefault();back(true);return}
   if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
   if(e.key==='Backspace'){e.preventDefault();back(false);return}
-  if(e.key.length===1&&e.key!=='Unidentified'){if(onBtn&&e.key===' '&&!T.started)return;e.preventDefault();if(e.repeat&&e.key===' ')return;char(e.key,e.code)}
+  const ch=typed(e);if(ch){if(onBtn&&ch===' '&&!T.started)return;e.preventDefault();if(e.repeat&&ch===' ')return;feed(ch,e.code)}
 });
 addEventListener('keyup',e=>{held.delete(e.code);const k=keyEl[e.code];if(k)k.classList.remove('down')});
 hid.value=' ';
@@ -441,14 +573,23 @@ function finish(){
   $('rChars').textContent=`${ok} / ${Math.max(0,T.errs-T.extra)} / ${T.extra} / ${T.missed}`;
   $('rTime').textContent=Math.round(s)+'s';
   const miss=Object.entries(T.errMap).sort((a,b)=>b[1]-a[1]),mx=miss.length?miss[0][1]:1;
-  const nm=c=>{if(c==='Space')return 'Space';const k=R.flat().find(k=>k[0]===c);return k?(/^Key/.test(c)?k[1][1]:k[1][0]):'?'};
+  const nm=c=>{if(c==='Space')return 'Space';if(S.lang==='ar'&&AR[c])return AR[c][0];const k=R.flat().find(k=>k[0]===c);return k?(/^Key/.test(c)?k[1][1]:k[1][0]):'?'};
   $('rMiss').textContent=miss.length?miss.slice(0,3).map(([c,n])=>nm(c)+' ×'+n).join(', '):'None';
-  for(const[c,n]of miss)if(keyEl[c])keyEl[c].style.setProperty('--h',(.25+.6*n/mx).toFixed(2));
+  for(const[c,n]of miss)if(keyEl[c])keyEl[c].style.setProperty('--heat',(.25+.6*n/mx).toFixed(2));
   const key=pbKey(),old=PB[key]||0,pb=$('rPb');
   if(wpm>old&&acc>=75&&T.keys>10){PB[key]=wpm;save();pb.className='new';pb.textContent=old?`New personal best, up from ${old} wpm.`:'First score saved for this test length.'}
   else{pb.className='';pb.textContent=old?`Your best here is ${old} wpm.`:'Reach 75% accuracy to save a best.'}
+  const L=S.lang,i=S.step[L],tot=STEPS[L].length;let msg='',lab='Next test';T.adv=false;
+  if(S.prac==='steps'){
+    if(acc>=PASS&&T.good>=20){if(!S.passed[L].includes(i))S.passed[L].push(i);save();
+      if(i<tot-1){T.adv=true;lab='Next step';msg=`Step ${i+1} passed. Next you add ${spaced(STEPS[L][i+1])}.`}else msg='Last step passed. You have practised every letter.'}
+    else{lab='Try again';msg=acc>=PASS?'Type at least 20 correct keys to pass this step.':`Get ${PASS}% accuracy to pass step ${i+1}.`}}
+  $('rStep').innerHTML=msg;$('bNext').innerHTML=lab+' <kbd>Enter</kbd>';
+  if(T.keys>10){HIST.push({t:Date.now(),w:wpm,a:Math.floor(acc*10)/10,s:Math.round(s),l:L,p:S.prac});if(HIST.length>1000)HIST.shift()}
+  saveLog();coach();history();
   kbEl.querySelectorAll('.next').forEach(k=>k.classList.remove('next'));
-  app.classList.add('done');snd('done');requestAnimationFrame(chart);$('bNext').focus({preventScroll:true})}
+  app.classList.add('done');
+snd('done');requestAnimationFrame(chart);$('bNext').focus({preventScroll:true})}
 function chart(){
   const s=$('chart'),W=s.clientWidth,H=s.clientHeight,d=T.samples;if(!W||!H||!d.length){s.innerHTML='';return}
   const L=34,Rm=10,Tp=10,B=24,mx=Math.max(20,...d.map(x=>Math.max(x.w,x.r)));const top=Math.ceil(mx*1.12/20)*20;
@@ -462,27 +603,54 @@ function chart(){
   d.forEach((x,i)=>{if(x.e)h+=`<circle cx="${X(i)}" cy="${Y(x.w)}" r="${Math.min(9,3+x.e*1.5)}" fill="#ff4f5e" stroke="#0b2328" stroke-width="2"/>`});
   s.innerHTML=h}
 
+/* progress over time, for the language in use */
+function trend(id,vals,lo,hi,col){const s=$(id),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const Lm=34,Rm=12,Tp=10,B=24,X=i=>Lm+(vals.length>1?i/(vals.length-1):.5)*(W-Lm-Rm),Y=v=>Tp+(1-(v-lo)/(hi-lo))*(H-Tp-B);let h='';
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;h+=`<line x1="${Lm}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.08)"/><text x="${Lm-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#86a6a5">${Math.round(v)}</text>`}
+  if(!vals.length)h+=`<text x="${(W+Lm)/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="#86a6a5">Finish a test to start your chart</text>`;
+  else{h+=`<polyline points="${vals.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`+vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${vals.length>30?2.5:4}" fill="${col}"><title>${v}</title></circle>`).join('');
+    h+=`<text x="${Lm}" y="${H-5}" font-size="12" fill="#86a6a5">${vals.length>1?'Oldest':''}</text><text x="${W-Rm}" y="${H-5}" text-anchor="end" font-size="12" fill="#86a6a5">Latest</text>`}
+  s.innerHTML=h}
+function history(){if($('hist').hidden)return;const a=HIST.filter(x=>x.l===S.lang),d=a.slice(-60),r=a.slice(-10),av=k=>r.reduce((n,x)=>n+x[k],0)/r.length;
+  trend('hW',d.map(x=>+x.w||0),0,Math.max(40,Math.ceil(Math.max(0,...d.map(x=>+x.w||0))*1.1/20)*20),'#f3ebd8');
+  const low=Math.min(80,...d.map(x=>+x.a||0));trend('hA',d.map(x=>+x.a||0),Math.floor(low/20)*20,100,'#7ff0dc');
+  $('hN').textContent=a.length;$('hAvg').textContent=r.length?Math.round(av('w'))+' wpm':'–';$('hAcc').textContent=r.length?Math.round(av('a'))+'%':'–';
+  $('hT').textContent=Math.round(a.reduce((n,x)=>n+(+x.s||0),0)/60)+' min';$('hK').textContent=weakKeys().map(x=>x[0]).join(S.lang==='ar'?'، ':', ')||'None yet'}
+const ho=new ResizeObserver(()=>history());ho.observe($('hist'));
+
 /* controls */
+
 function syncUI(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m&&(S.m==='quote'||+b.dataset.n===S.n)));
+  [['pracs','p','prac'],['langs','l','lang'],['tones','t','tone']].forEach(([id,k,s])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===S[s])));
   $('tStop').setAttribute('aria-pressed',S.stop);
+
   document.querySelectorAll('#skins button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.skin));
   document.querySelectorAll('#fxs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.fx));
   $('rgbCol').value=S.col;$('rgbBri').value=S.bri;$('rgbSpd').value=S.spd;
   $('tPunct').setAttribute('aria-pressed',S.punct);$('tGuide').setAttribute('aria-pressed',S.guide);$('tSound').setAttribute('aria-pressed',S.sound);
   $('sLbl').textContent=S.sound?'Sound on':'Sound off';$('sw').style.opacity=S.sound?1:.2}
-document.querySelectorAll('#modes button').forEach(b=>b.addEventListener('click',()=>{S.m=b.dataset.m;S.n=+b.dataset.n;save();newTest()}));
+document.querySelectorAll('#modes button').forEach(b=>b.addEventListener('click',()=>{S.m=b.dataset.m;S.n=+b.dataset.n;if(S.m==='quote')S.prac='words';save();newTest()}));
 $('tPunct').onclick=()=>{S.punct=!S.punct;save();newTest()};
 $('tGuide').onclick=()=>{S.guide=!S.guide;save();syncUI();guide();focusIn()};
 $('tSound').onclick=()=>{S.sound=!S.sound;save();syncUI();if(S.sound)snd('key');focusIn()};
 $('tStop').onclick=()=>{S.stop=!S.stop;save();newTest()};
 $('skins').innerHTML=SKINS.map(s=>`<button data-s="${s.id}">${s.n}</button>`).join('');
 $('fxs').innerHTML=FX.map(([id,n])=>`<button data-f="${id}">${n}</button>`).join('');
-$('skins').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.skin=b.dataset.s;save();applySkin();measure();place();guide();syncUI();focusIn()};
+$('skins').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.skin=b.dataset.s;save();applySkin();measure();markKeys();place();guide();syncUI();focusIn()};
 $('fxs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.fx=b.dataset.f;save();syncUI();focusIn()};
 $('rgbCol').oninput=e=>{S.col=e.target.value;save()};
 $('rgbBri').oninput=e=>{S.bri=+e.target.value;save()};
 $('rgbSpd').oninput=e=>{S.spd=+e.target.value;save()};
-$('bNext').onclick=()=>newTest();$('bAgain').onclick=()=>newTest(true);
+$('tones').innerHTML=TONES.map(([id,n])=>`<button data-t="${id}">${n}</button>`).join('');
+$('tones').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tone=b.dataset.t;save();syncUI();snd('key');focusIn()};
+$('pracs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.prac=b.dataset.p;if(S.prac!=='words'&&S.m==='quote'){S.m='words';S.n=25}save();newTest()};
+$('langs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;save();applySkin();measure();newTest();history()};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.step[S.lang]=+b.dataset.i;save();newTest()};
+$('tHist').onclick=()=>{const h=$('hist');h.hidden=!h.hidden;$('tHist').setAttribute('aria-expanded',!h.hidden);$('tHist').setAttribute('aria-pressed',!h.hidden);history();if(!h.hidden)h.scrollIntoView({block:'nearest'});focusIn()};
+let sure=0;$('hClear').onclick=()=>{const b=$('hClear');if(!sure){b.textContent='Click again to delete all progress';sure=setTimeout(()=>{sure=0;b.textContent='Clear progress'},4000);return}
+  clearTimeout(sure);sure=0;b.textContent='Clear progress';HIST=[];KS={en:{},ar:{}};saveLog();history();coach()};
+$('bNext').onclick=()=>next();
+$('bAgain').onclick=()=>newTest(true);
 
 measure();newTest();blurState();requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();place()});
